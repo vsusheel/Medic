@@ -56,7 +56,25 @@ Specialized agents for code analysis:
 - Documentation gap identification
 - **Uses project metadata from context SBOM**
 
-### 3. Summary Agent
+### 3. SonarQube Agent
+
+Parses SonarQube CSV findings and integrates them with other agents.
+
+**Features:**
+- Parses SonarQube CSV export files
+- Normalizes file paths relative to repository
+- Enhances findings with context agent SBOM data
+- Exports JSON for use by other analysis agents
+- **Shares findings with analysis agents and context agent for reference**
+
+**Usage:**
+```bash
+cd sonarqube_agent
+pip install .
+sonarqube-agent sonarqube_export.csv --repo /path/to/repo --context context_snapshot.md
+```
+
+### 4. Summary Agent
 
 Aggregates and synthesizes findings from all agents into comprehensive reports.
 
@@ -76,6 +94,7 @@ Medic/
 │   ├── code_quality/       # Code quality analysis agent
 │   ├── test_coverage/      # Test coverage analysis agent
 │   └── documentation/      # Documentation analysis agent
+├── sonarqube_agent/        # SonarQube findings parser and integrator
 ├── summary_agent/          # Summary and aggregation agent
 └── README.md               # This file
 ```
@@ -90,6 +109,9 @@ cd context_agent && pip install .
 
 # Analysis Agents (example)
 cd analysis_agents/security && pip install .
+
+# SonarQube Agent
+cd sonarqube_agent && pip install .
 
 # Summary Agent
 cd summary_agent && pip install .
@@ -122,6 +144,15 @@ cd ../documentation
 pip install .
 docs-agent /path/to/repo --context context_snapshot.md -o docs_report.md
 
+# Step 2.5: Parse SonarQube findings (if available)
+cd ../sonarqube_agent
+pip install .
+sonarqube-agent sonarqube_export.csv \
+  --repo /path/to/repo \
+  --context context_snapshot.md \
+  --export-json sonarqube_findings.json \
+  -o sonarqube_report.md
+
 # Step 3: Generate Summary
 cd ../../summary_agent
 pip install .
@@ -131,6 +162,7 @@ summary-agent /path/to/repo \
   --quality-report quality_report.md \
   --coverage-report coverage_report.md \
   --docs-report docs_report.md \
+  --sonarqube-report sonarqube_report.md \
   -o summary_report.md
 ```
 

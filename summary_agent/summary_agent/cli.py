@@ -57,6 +57,12 @@ def main(argv: Optional[List[str]] = None) -> int:
         help="Path to documentation report (default: docs_report.md).",
     )
     parser.add_argument(
+        "--sonarqube-report",
+        type=str,
+        default=None,
+        help="Path to SonarQube findings report (optional).",
+    )
+    parser.add_argument(
         "--format",
         choices=["markdown", "html", "json"],
         default="markdown",
@@ -74,6 +80,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     quality_path = (repo_path / args.quality_report) if args.quality_report else None
     coverage_path = (repo_path / args.coverage_report) if args.coverage_report else None
     docs_path = (repo_path / args.docs_report) if args.docs_report else None
+    sonarqube_path = (repo_path / args.sonarqube_report) if args.sonarqube_report else None
 
     reports, metrics = aggregator.aggregate(
         context_path=context_path,
@@ -81,6 +88,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         quality_path=quality_path,
         coverage_path=coverage_path,
         docs_path=docs_path,
+        sonarqube_path=sonarqube_path,
     )
 
     if args.format == "markdown":

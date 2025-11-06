@@ -32,11 +32,54 @@ These prompts can be used with:
 
 ## Example Usage
 
-```bash
-# Analyze code quality
-gh copilot chat --prompt "$(cat prompts/quality-analysis.md)"
+### Single File Analysis
 
-# Get refactoring suggestions
-gh copilot chat --prompt "$(cat prompts/refactoring-suggestions.md)" --file complex_function.py
+```bash
+# Analyze a specific file
+gh copilot chat \
+  --prompt "$(cat prompts/quality-analysis.md | sed 's/{code_block}/Analyze this file:/')" \
+  --file src/main.py
 ```
+
+### Entire Repository Analysis
+
+**Important**: The `{code_block}` placeholder is NOT automatically replaced. See [USAGE.md](USAGE.md) for detailed instructions.
+
+**Recommended Approach - Use Context Agent:**
+
+```bash
+# Step 1: Generate context/SBOM with all code
+context-agent /path/to/repo -o context_snapshot.md
+
+# Step 2: Use context with Copilot
+gh copilot chat \
+  --prompt "$(cat prompts/quality-analysis-with-context.md | sed 's/{context_snapshot}/See context file:/')" \
+  --file context_snapshot.md
+```
+
+**Or use the helper script:**
+
+```bash
+./prompts/run-with-repo.sh /path/to/repo
+```
+
+### Multiple Files
+
+```bash
+gh copilot chat \
+  --prompt "$(cat prompts/quality-analysis.md)" \
+  --file src/module1.py \
+  --file src/module2.py \
+  --file src/module3.py
+```
+
+### Refactoring Suggestions
+
+```bash
+gh copilot chat \
+  --prompt "$(cat prompts/refactoring-suggestions.md)" \
+  --file complex_function.py
+```
+
+For complete repository analysis workflows, see [USAGE.md](USAGE.md).
 

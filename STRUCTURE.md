@@ -33,6 +33,17 @@ Medic/
 │   └── documentation/           # Documentation Analysis Agent
 │       └── README.md
 │
+├── sonarqube_agent/             # SonarQube Findings Parser and Integrator
+│   ├── README.md                # SonarQube agent documentation
+│   ├── pyproject.toml           # Python project configuration
+│   └── sonarqube_agent/         # Python package
+│       ├── __init__.py
+│       ├── cli.py               # Command-line interface
+│       ├── parser.py            # CSV parser
+│       ├── markdown.py          # Markdown report generation
+│       ├── sharing.py           # Utilities for sharing with other agents
+│       └── version.py           # Version information
+│
 └── summary_agent/               # Summary and Aggregation Agent
     └── README.md
 ```
@@ -83,7 +94,28 @@ context-agent /path/to/repo -o context_snapshot.md
 - API documentation analysis
 - README quality assessment
 
-### 3. Summary Agent 📋 (Planned)
+### 3. SonarQube Agent ✅ (Implemented)
+
+**Location:** `sonarqube_agent/`
+
+**Purpose:** Parses SonarQube CSV findings and integrates with other agents
+
+**Status:** Fully implemented with:
+- CSV parsing with flexible column mapping
+- Path normalization relative to repository
+- Context agent integration
+- JSON export for other agents
+- Markdown report generation
+- Sharing utilities for cross-agent reference
+
+**Usage:**
+```bash
+cd sonarqube_agent
+pip install .
+sonarqube-agent sonarqube_export.csv --repo /path/to/repo --context context_snapshot.md
+```
+
+### 4. Summary Agent ✅ (Implemented)
 
 **Location:** `summary_agent/`
 
@@ -124,10 +156,12 @@ All agents follow patterns from [awesome-copilot](https://github.com/github/awes
 
 ## Next Steps
 
-1. Implement Security Agent
-2. Implement Code Quality Agent
-3. Implement Test Coverage Agent
-4. Implement Documentation Agent
-5. Implement Summary Agent
-6. Create unified CLI for running all agents
+1. ✅ Implement Security Agent
+2. ✅ Implement Code Quality Agent
+3. ✅ Implement Test Coverage Agent
+4. ✅ Implement Documentation Agent
+5. ✅ Implement SonarQube Agent
+6. ✅ Implement Summary Agent
+7. Create unified CLI for running all agents
+8. Enhance cross-agent integration (e.g., security agent using SonarQube vulnerability findings)
 

@@ -49,6 +49,7 @@ class SummaryAggregator:
         quality_path: Optional[Path] = None,
         coverage_path: Optional[Path] = None,
         docs_path: Optional[Path] = None,
+        sonarqube_path: Optional[Path] = None,
     ) -> tuple[List[AgentReport], SummaryMetrics]:
         """Aggregate reports from all agents."""
         reports: List[AgentReport] = []
@@ -68,6 +69,9 @@ class SummaryAggregator:
 
         if docs_path and docs_path.exists():
             reports.append(self._parse_docs_report(docs_path))
+
+        if sonarqube_path and sonarqube_path.exists():
+            reports.append(self._parse_sonarqube_report(sonarqube_path))
 
         # Calculate overall metrics
         metrics = self._calculate_metrics(reports)
@@ -135,6 +139,20 @@ class SummaryAggregator:
 
         return AgentReport(
             agent_name="Documentation Agent",
+            report_path=path,
+            issues_count=issues_count,
+            summary=self._extract_summary_section(content),
+            severity_breakdown=breakdown,
+        )
+
+    def _parse_sonarqube_report(self, path: Path) -> AgentReport:
+        """Parse SonarQube agent report."""
+        content = path.read_text(encoding="utf-8")
+        issues_count = self._extract_issues_count(content, "Total Findings:")
+        breakdown = self._extract_severity_breakdown(content, ["blocker", "critical", "major", "minor", "info"])
+
+        return AgentReport(
+            agent_name="SonarQube Agent",
             report_path=path,
             issues_count=issues_count,
             summary=self._extract_summary_section(content),
