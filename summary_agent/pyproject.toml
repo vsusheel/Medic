@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "summary-agent"
+version = "0.1.0"
+description = "Summary agent for aggregating analysis results from all agents"
+authors = [
+    { name = "Workspace Agent" }
+]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+summary-agent = "summary_agent.cli:main"
+
+[project.urls]
+Homepage = "https://example.com/summary-agent"
+

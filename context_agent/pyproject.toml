@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "context-agent"
+version = "0.1.0"
+description = "CLI tool to generate integrity-protected context snapshots for Python repositories"
+authors = [
+    { name = "Workspace Agent" }
+]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "tomli; python_version < '3.11'"
+]
+
+[project.scripts]
+context-agent = "context_agent.cli:main"
+
+[project.urls]
+Homepage = "https://example.com/context-agent"

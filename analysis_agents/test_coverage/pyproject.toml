@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coverage-agent"
+version = "0.1.0"
+description = "Test coverage analysis agent for Python repositories"
+authors = [
+    { name = "Workspace Agent" }
+]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+coverage-agent = "coverage_agent.cli:main"
+
+[project.urls]
+Homepage = "https://example.com/coverage-agent"
+
